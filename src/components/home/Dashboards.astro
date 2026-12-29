@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import IconCard from "../IconCard.astro";
+import DashboardImage from "../../assets/comparacao-planilha-dashboard.png";
+
+const advantages = [
+  {
+    icon: "bolt",
+    title: "Segurança",
+    description:
+      "Mantenha todos os dados da sua empresa seguros, com backups diários regulares.",
+  },
+  {
+    icon: "bolt",
+    title: "Facilidade",
+    description: "Acesse qualquer dado ou estatística no seu celular.",
+  },
+  {
+    icon: "bolt",
+    title: "Automação",
+    description:
+      "Os dados são atualizados automaticamente, com informações de formulários, e-mails e WhatsApp.",
+  },
+];
+---
+
+<section>
+  <div class="section-container">
+    <h2>Painéis inteligentes</h2>
+    <p>
+      Aplicações web e mobile que concentram todos os seus dados, com fácil
+      acesso e atualização.
+    </p>
+    <div>
+      <Image
+        src={DashboardImage}
+        alt="Comparação entre uma planilha e um dashboard"
+      />
+      <div class="flex flex-col lg:flex-row">
+        <div class="flex flex-col">
+          <span class="font-medium text-foreground">Antes</span>
+          <p>Planilhas confusas e difícil atualização</p>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-medium text-foreground">Depois</span>
+          <p>Todos os seus dados organizados em só lugar, na palma da mão</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col gap-4">
+      {advantages.map(({ icon, title, description }) => (
+        <IconCard icon={icon} title={title} description={description} />
+      ))}
+    </div>
+  </div>
+</section>

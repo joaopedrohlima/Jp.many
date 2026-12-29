@@ -1,0 +1,43 @@
+---
+import IconCard from "../IconCard.astro";
+const advantages = [
+  {
+    title: "Menos desistência no celular",
+    description:
+      "Quando a página demora para abrir, a pessoa volta para o Google e clica no concorrente.",
+  },
+  {
+    title: "Seus anúncios rendem mais",
+    description:
+      "Pagar por cliques para levar alguém a um site pesado desperdiça parte do seu investimento.",
+  },
+  {
+    title: "Menos dor de cabeça",
+    description:
+      "Limpamos o que está travando seu site para que ele funcione bem e não quebre a cada atualização.",
+  },
+];
+---
+
+<section id="otimizacao-sites">
+  <div class="section-container">
+    <div class="flex flex-col">
+      <span class="text-sm uppercase tracking-wider text-primary">
+        Otimização de sites
+      </span>
+      <h2>
+        Um site lento faz você perder clientes antes mesmo de eles lerem sua
+        proposta
+      </h2>
+      <p>
+        Você não precisa jogar seu site fora e começar do zero. A Jp.many
+        melhora o que você já tem para ele abrir rápido, passar confiança e
+        transformar mais visitas em contatos reais.
+      </p>
+    </div>
+
+    {advantages.map(({ title, description }) => (
+      <IconCard title={title} description={description} />
+    ))}
+  </div>
+</section>

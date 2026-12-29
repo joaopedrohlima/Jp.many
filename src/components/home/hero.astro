@@ -1,25 +1,29 @@
 ---
 import { Image } from "astro:assets";
 import imageHero from "../../assets/homem-sorrindo-olhando-celular.png";
-import ContactButtons from "./contact-buttons.astro";
+import Button from "../ui/button.astro";
 ---
 
-<section class="my-20 py-24 z-1 h-full">
-  <div class="section-container flex lg:flex-row gap-32">
-    <div class="flex flex-col">
+<section class="mt-12 lg:my-20 py-24 z-1 h-full">
+  <div class="section-container flex lg:flex-row gap-16 lg:gap-32">
+    <div class="flex flex-col gap-4 text-center lg:text-start">
       <h1 class="flex flex-col">
         <span class="xl:text-3xl font-bold text-white">
-          Soluções para fazer o seu negócio
+          Soluções para o seu negócio
         </span>
-        <span class="text-primary lg:text-7xl xl:text-8xl 2xl:text-9xl">
+        <span class="text-primary text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
           decolar
         </span>
       </h1>
-      <p class="xl:text-6xl text-end font-bold text-white/70">
-        Desenvolvimento, otimizacao e suporte tecnico para você focar no que
+      <p class="text-xl font-medium text-white/70">
+        Desenvolvimento, otimização e suporte técnico para você focar no que
         realmente importa.
       </p>
-      <ContactButtons />
+      <div class="flex flex-col lg:flex-row gap-4 mt-4">
+        <Button variant="secondary">Conheça os serviços</Button>
+        <Button>Conversar via Whatsapp</Button>
+      </div>
+      <!-- <ContactButtons /> -->
     </div>
     <div>
       <Image src={imageHero} alt="Homem sorrindo olhando para o celular" />

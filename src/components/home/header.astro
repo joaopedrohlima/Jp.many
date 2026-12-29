@@ -12,16 +12,20 @@ import { urlWhatsapp } from "../../data/contatos";
 
 // Components
 import Primary from "../buttons/primary.astro";
+import Button from "../ui/button.astro";
 ---
 
-<header class="fixed top-8 bg-main py-4 px-8 rounded-3xl border border-secondary flex items-center w-auto z-10 gap-8">
+<header class="fixed top-4 lg:top-8 bg-main py-4 px-8 lg:px-4 rounded-3xl border border-secondary flex items-center max-w-screen w-auto z-10 gap-12 lg:gap-8 shadow-md shadow-black/20 inset-shadow-xs inset-shadow-white/20">
   <Image src={logo} alt="Jp.many" class="h-8 w-auto" />
-  <Icon name="lucide:menu" class="h-6 w-6 text-foreground-secondary" />
+  <Icon name="lucide:menu" class="h-6 w-6 text-white/30" />
 
   <div class="hidden lg:flex gap-4 items-center text-foreground-secondary">
     {menu.map((item) => (
       <a href={item.url}>{item.label}</a>
     ))}
   </div>
-  <Primary text="Entrar em contato" url={urlWhatsapp} />
+
+  <Button href="#contatos" class="hidden lg:inline-flex">
+    Contatos
+  </Button>
 </header>

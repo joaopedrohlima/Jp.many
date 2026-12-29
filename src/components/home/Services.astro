@@ -1,0 +1,42 @@
+---
+import { Icon } from "astro-icon/components";
+import IconCard from "../IconCard.astro";
+
+const services = [
+  {
+    icon: "bolt",
+    title: "Otimização de sites",
+    description:
+      "Corrija seu site hoje mesmo e alcance mais clientes com um site veloz.",
+  },
+  {
+    icon: "bolt",
+    title: "Organização inteligente",
+    description:
+      "Substitua planilhas quebradas por um painel claro e otimizado para celulares.",
+  },
+  {
+    icon: "bolt",
+    title: "Agentes de IA",
+    description:
+      "Um cliente entra em contato e você recebe os produtos que ele mais gosta. Inteligente né?",
+  },
+];
+---
+
+<section>
+  <div class="section-container">
+    <h2>
+      Tempo é<span class="text-primary font-black"> dinheiro</span>
+    </h2>
+    <p class="text-lg text-foreground-secondary">
+      Nós economizamos o seu tempo para você focar no que importa.
+    </p>
+
+    <div class="flex flex-col gap-4">
+      {services.map(({ icon, title, description }) => (
+        <IconCard icon={icon} title={title} description={description} url="/" />
+      ))}
+    </div>
+  </div>
+</section>
