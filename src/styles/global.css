@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Syne";
+  src: url("../assets/fonts/Syne-VariableFont_wght.ttf")
+    format("truetype-variations");
+  src: url("../assets/fonts/Syne-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src:
+    url("../assets/fonts/Inter-VariableFont_opsz\,wght.ttf")
+      format("truetype-variations"),
+    url("../assets/fonts/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Jp.many colors */
+  --dark-gray: #1c1b1a;
+  --orange: #ff7300;
+  --white: #ffffff;
+
+  /* General variables */
+  --color-background: var(--dark-gray);
+  --color-foreground: var(--white);
+  --color-foreground-secondary: color-mix(
+    in oklab,
+    var(--white) 70%,
+    transparent
+  );
+  --color-primary: var(--orange);
+
+  /* --- org. --- */
+  --font-title: "Syne", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-primary-dark: #e5651f;
+  /* --color-primary-light: #ff475c; */
+  --color-main: #1c1b1a;
+  --color-secondary: #3a3734;
+
+  /* --color-background: #efebe8; background-light */
+  /* --color-background-dark: #ffffff; */
+  --color-background-light: #ffffff;
+  /* --color-border: #dfd3c1; */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-secondary flex flex-col items-center text-balance;
+  }
+
+  h1,
+  h2 {
+    @apply font-title text-main;
+  }
+  h1 {
+    @apply text-4xl font-black md:text-5xl lg:text-6xl xl:text-7xl;
+  }
+  h2 {
+    @apply text-3xl font-black lg:text-5xl;
+  }
+  h3 {
+    @apply text-xl font-bold;
+  }
+
+  main {
+    @apply flex flex-col;
+  }
+
+  section,
+  footer {
+    @apply section;
+  }
+}
+
+/* Utility classes */
+@utility section {
+  @apply flex w-full flex-col items-center justify-center overflow-hidden px-6 py-20;
+}
+
+@utility section-container {
+  @apply flex w-full max-w-350 flex-col items-center justify-center gap-8;
+}
+
+/* @utility btn {
+  @apply font-title flex gap-2 items-center justify-center text-center px-6 py-3 uppercase text-sm font-medium tracking-widest rounded-full cursor-pointer;
+}
+@utility primary-button {
+  @apply btn bg-primary transition text-white hover:bg-primary-dark;
+}
+@utility secondary-button {
+  @apply btn border border-border hover:border-primary hover:text-primary-dark hover:bg-white transition text-main;
+} */
+/* @utility third-button {
+  @apply font-title uppercase text-sm font-medium tracking-widest cursor-pointer hover:underline;
+} */
