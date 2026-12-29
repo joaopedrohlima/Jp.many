@@ -35,11 +35,13 @@
     var(--white) 70%,
     transparent
   );
+  --color-primary-foreground: var(--white);
   --color-primary: var(--orange);
 
-  /* --- org. --- */
-  --font-title: "Syne", system-ui, sans-serif;
+  --font-heading: "Syne", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
+
+  /* --- org. --- */
 
   --color-primary-dark: #e5651f;
   /* --color-primary-light: #ff475c; */
@@ -54,12 +56,12 @@
 
 @layer base {
   body {
-    @apply bg-background text-secondary flex flex-col items-center text-balance;
+    @apply bg-background text-foreground-secondary flex flex-col items-center text-balance;
   }
 
   h1,
   h2 {
-    @apply font-title text-main;
+    @apply font-heading text-foreground;
   }
   h1 {
     @apply text-4xl font-black md:text-5xl lg:text-6xl xl:text-7xl;
@@ -68,7 +70,7 @@
     @apply text-3xl font-black lg:text-5xl;
   }
   h3 {
-    @apply text-xl font-bold;
+    @apply text-foreground text-xl font-bold;
   }
 
   main {
@@ -91,7 +93,7 @@
 }
 
 /* @utility btn {
-  @apply font-title flex gap-2 items-center justify-center text-center px-6 py-3 uppercase text-sm font-medium tracking-widest rounded-full cursor-pointer;
+  @apply font-heading flex gap-2 items-center justify-center text-center px-6 py-3 uppercase text-sm font-medium tracking-widest rounded-full cursor-pointer;
 }
 @utility primary-button {
   @apply btn bg-primary transition text-white hover:bg-primary-dark;
@@ -100,5 +102,5 @@
   @apply btn border border-border hover:border-primary hover:text-primary-dark hover:bg-white transition text-main;
 } */
 /* @utility third-button {
-  @apply font-title uppercase text-sm font-medium tracking-widest cursor-pointer hover:underline;
+  @apply font-heading uppercase text-sm font-medium tracking-widest cursor-pointer hover:underline;
 } */
