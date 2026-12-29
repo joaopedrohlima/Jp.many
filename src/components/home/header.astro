@@ -1,0 +1,27 @@
+---
+// Libraries
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+
+// Assets
+import logo from "../../assets/logo-jpmany.svg";
+
+// Data
+import { menu } from "../../data/navigation";
+import { urlWhatsapp } from "../../data/contatos";
+
+// Components
+import Primary from "../buttons/primary.astro";
+---
+
+<header class="fixed top-8 bg-main py-4 px-8 rounded-3xl border border-secondary flex items-center w-auto z-10 gap-8">
+  <Image src={logo} alt="Jp.many" class="h-8 w-auto" />
+  <Icon name="lucide:menu" class="h-6 w-6 text-foreground-secondary" />
+
+  <div class="hidden lg:flex gap-4 items-center text-foreground-secondary">
+    {menu.map((item) => (
+      <a href={item.url}>{item.label}</a>
+    ))}
+  </div>
+  <Primary text="Entrar em contato" url={urlWhatsapp} />
+</header>

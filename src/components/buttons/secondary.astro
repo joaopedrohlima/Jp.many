@@ -1,0 +1,15 @@
+---
+import { Icon } from "astro-icon/components";
+
+const { text, icon, url } = Astro.props;
+---
+
+<a
+  class="font-title flex gap-2 items-center justify-center text-center px-6 py-3 text-base font-bold rounded-full cursor-pointer bg-transparent text-white border border-taupe-700 hover:bg-white hover:text-main transition"
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <span>{text}</span>
+  <Icon name={"lucide:" + icon} class="h-4 w-4" />
+</a>
