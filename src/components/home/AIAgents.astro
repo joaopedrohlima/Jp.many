@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+import { type ImageMetadata } from "astro";
+import img1 from "../../assets/ai-chat-screen-1.webp";
+import img2 from "../../assets/ai-chat-screen-2.webp";
+import img3 from "../../assets/ai-chat-screen-3.webp";
+
+export type ScreenItem = {
+  image: ImageMetadata;
+  alt: string;
+  title: string;
+  description: string;
+};
+
+const screens: ScreenItem[] = [
+  {
+    image: img1,
+    alt: "Tela de celular com aplicativo de chatbot com IA",
+    title: "Abra o assistente",
+    description:
+      "O assistente personalizado estará disponível para todos os seus dispositivos, seja celular, computador ou tablet.",
+  },
+  {
+    image: img2,
+    alt: "Tela de celular com início da conversa com chatbot IA",
+    title: "Digite a pergunta",
+    description:
+      "Pergunte sobre qualquer coisa, desde informações sobre o estoque até pagamentos atrasados. Você também pode pedir ações, como “cobre a segunda parcela de Fulano”.",
+  },
+  {
+    image: img3,
+    alt: "Tela de celular com resposta do chatbot à pergunta",
+    title: "Espere a resposta",
+    description:
+      "O assistente irá responder ou realizar a ação pedida. E pronto!",
+  },
+];
+---
+
+<section>
+  <div class="section-container">
+    <div class="flex flex-col">
+      <h2>Agentes de IA</h2>
+      <p>
+        Um funcionário que trabalha 24/7 sempre pronto para ajudar a o seu
+        negócio.
+      </p>
+    </div>
+    <div class="flex flex-col gap-8">
+      {screens.map(({ image, alt, title, description }) => (
+        <div class="flex flex-col gap-4">
+          <Image src={image} alt={alt} />
+          <div class="flex flex-col gap-2">
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
