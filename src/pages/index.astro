@@ -1,19 +1,21 @@
 ---
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/home/hero.astro";
-import GradientBackground from "../components/home/GradientBackground.astro";
+import Hero from "../components/home/Hero.astro";
 import Services from "../components/home/Services.astro";
 import Dashboards from "../components/home/Dashboards.astro";
 import Optimization from "../components/home/Optimization.astro";
+import AiAgents from "../components/home/AIAgents.astro";
+import Contacts from "../components/home/Contacts.astro";
 ---
 
 <Layout>
   <main class="flex flex-col gap-12 items-center w-full justify-between bg-black">
-    <GradientBackground />
-    <Hero class="z-1" />
+    <Hero />
     <Services />
     <Dashboards />
     <Optimization />
+    <AiAgents />
+    <Contacts />
   </main>
 </Layout>
