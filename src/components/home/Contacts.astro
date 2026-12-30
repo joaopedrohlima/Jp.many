@@ -1,0 +1,76 @@
+---
+import { contacts } from "../../data/contatos";
+import { Icon } from "astro-icon/components";
+---
+
+<section>
+  <div class="section-container">
+    <div class="flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <h2>Vamos impulsionar o seu negócio?</h2>
+        <p>
+          Entre em contato com a gente via WhatsApp, e-mail ou formulário. Peça
+          uma <b>avaliação gratuita!</b>.
+        </p>
+      </div>
+      <div class="flex flex-col gap-4">
+        {contacts.map(({ url, icon, label, value }) => (
+          <a
+            href={url}
+            class="group flex gap-4 items-center"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="rounded-lg bg-muted border border-border text-foreground-muted p-6 flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-colors">
+              <Icon name={icon} />
+            </div>
+            <div class="flex flex-col">
+              <span class="uppercase text-sx text-foreground-secondary">
+                {label}
+              </span>
+              <span class="font-semibold text-foreground text-xl group-hover:text-primary transition">
+                {value}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="flex">
+      <form action="" method="POST" class="space-y-4">
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+        <input
+          type="checkbox"
+          name="botcheck"
+          class="hidden"
+          style="display: none;"
+        />
+
+        <input
+          type="text"
+          name="name"
+          required
+          placeholder="Seu nome"
+          class="w-full rounded border p-2"
+        />
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder="seu@email.com"
+          class="w-full rounded border p-2"
+        />
+        <textarea
+          name="message"
+          required
+          placeholder="Como posso ajudar?"
+          class="w-full rounded border p-2"
+        ></textarea>
+
+        <button type="submit" class="rounded bg-slate-900 px-4 py-2 text-white">
+          Enviar
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
