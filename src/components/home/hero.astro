@@ -2,10 +2,30 @@
 import { Image } from "astro:assets";
 import imageHero from "../../assets/homem-sorrindo-olhando-celular.png";
 import Button from "../ui/button.astro";
+import Aurora from "./Aurora";
 ---
 
-<section class="mt-12 lg:my-20 py-24 z-1 h-full">
-  <div class="section-container flex lg:flex-row gap-16 lg:gap-32">
+<section class="relative py-24 h-full">
+  <div class="absolute top-0 w-full h-full bg-linear-to-b from-main to-black z-0">
+    <Aurora
+      client:load
+      colorStops={["#e65231", "#ed7e1d", "#dc4c37"]}
+      amplitude={0.8}
+      blend={0.5}
+      height={0.45}
+      speed={1}
+      glow={0.6}
+      scale={1}
+      brightness={1}
+      layers={1}
+      direction="top"
+      opacity={1}
+      mouseInteraction
+      intro
+      lightMode={true}
+    />
+  </div>
+  <div class="section-container mt-12 lg:my-20 flex lg:flex-row gap-16 lg:gap-32 z-1">
     <div class="flex flex-col gap-4 text-center lg:text-start">
       <h1 class="flex flex-col">
         <span class="xl:text-3xl font-bold text-white">
